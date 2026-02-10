@@ -1,0 +1,35 @@
+server:
+  host: "0.0.0.0"
+  port: 8000
+  workers: 1
+  log_level: "info"
+
+engine:
+  default_precision: "fp16"
+  max_batch_size: 32
+  max_workspace_size_gb: 4
+  builder_optimization_level: 3
+  use_cuda_graph: true
+  warmup_iterations: 10
+  timing_cache_path: "models/timing.cache"
+
+models:
+  model_repository: "models/"
+  auto_load: true
+
+batching:
+  enabled: true
+  max_batch_size: 32
+  max_queue_delay_ms: 50
+  preferred_batch_sizes: [1, 4, 8, 16, 32]
+
+monitoring:
+  prometheus_enabled: true
+  prometheus_port: 9090
+  log_inference_latency: true
+  log_gpu_memory: true
+
+gpu:
+  device_id: 0
+  memory_pool_size_mb: 512
+  use_pinned_memory: true
